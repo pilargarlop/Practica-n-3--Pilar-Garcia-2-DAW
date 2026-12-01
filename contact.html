@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description" content="Contact Vela in Granada: address, phone, opening hours and a table reservation form.">
+    <title>Contact | Vela</title>
+    <!-- Icono de la pestaña del navegador -->
+    <link rel="icon" href="img/favicon.png" type="image/png">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to content</a>
+
+    <input type="checkbox" id="check" class="check" aria-label="Open or close the menu">
+
+    <header class="site-header">
+        <div class="container header__inner">
+            <a href="index.html" class="brand" aria-label="Vela, home"><img src="img/logo.png" alt="" class="brand__logo" width="73" height="76"></a>
+
+            <label for="check" class="menu-toggle" aria-hidden="true">
+                <span></span><span></span><span></span>
+            </label>
+
+            <nav class="primary-nav" aria-label="Main">
+                <ul class="primary-nav__list">
+                    <li><a href="index.html" class="nav-link">Home</a></li>
+                    <li><a href="team.html" class="nav-link">Team</a></li>
+                    <li><a href="menu.html" class="nav-link">Menu</a></li>
+                    <li><a href="contact.html" class="nav-link" aria-current="page">Contact</a></li>
+                </ul>
+                
+            </nav>
+        </div>
+    </header>
+
+    <main id="main-content">
+
+        <!-- CONTACT: datos de contacto y formulario de reserva -->
+        <section class="section contact" id="contact" aria-labelledby="contact-title">
+            <div class="container contact__grid">
+                <div class="contact__info">
+                    <h1 class="section-title" id="contact-title">Contact</h1>
+                    <!-- Dirección, teléfono y email (los enlaces tel: y mailto: abren la app del móvil) -->
+                    <address>
+                        <dl class="contact__list">
+                            <dt>Address</dt><dd>Calle Luna 12, 18006 Granada</dd>
+                            <dt>Phone</dt><dd><a href="tel:+34958000000">+34 958 000 000</a></dd>
+                            <dt>Email</dt><dd><a href="mailto:hello@vela.example">pilarlunavela@vela.com</a></dd>
+                        </dl>
+                    </address>
+                    <h2>Opening hours</h2>
+                    <dl class="contact__list">
+                        <dt>Mon and Sun</dt><dd>Closed</dd>
+                        <dt>Tuesday</dt><dd>20:30 – 23:30</dd>
+                        <dt>Wed to Sat</dt><dd>13:30 – 17:00 and 20:30 – 23:30</dd>
+                    </dl>
+                </div>
+
+                <!-- Formulario: cada campo tiene su <label> y los obligatorios llevan "required" -->
+                <form class="form" action="mailto:hello@vela.example" method="post" enctype="text/plain">
+                    <h2 class="form__title">Reserve a table</h2>
+                    <p class="form__note">All fields are required, except allergies.</p>
+
+                    <div class="field">
+                        <label for="name">Full name</label>
+                        <input id="name" name="name" type="text" autocomplete="name" required>
+                    </div>
+                    <div class="field">
+                        <label for="email">Email</label>
+                        <input id="email" name="email" type="email" autocomplete="email" required>
+                    </div>
+                    <div class="field">
+                        <label for="phone">Phone</label>
+                        <input id="phone" name="phone" type="tel" autocomplete="tel" required>
+                    </div>
+                    <div class="field">
+                        <label for="date">Date</label>
+                        <input id="date" name="date" type="date" required>
+                    </div>
+                    <div class="field">
+                        <label for="time">Time</label>
+                        <select id="time" name="time" required>
+                            <option value="">Choose a time</option>
+                            <option>13:30</option><option>14:30</option><option>20:30</option><option>21:30</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label for="guests">Guests</label>
+                        <input id="guests" name="guests" type="number" min="1" max="8" value="2" required>
+                    </div>
+
+                    <!-- Grupo de botones de opción para elegir menú -->
+                    <fieldset class="field field--full">
+                        <legend>Menu</legend>
+                        <label><input type="radio" name="menu" value="Vega" checked> Vega, €89</label>
+                        <label><input type="radio" name="menu" value="Gran Vela"> Gran Vela, €144</label>
+                    </fieldset>
+
+                    <div class="field field--full">
+                        <label for="notes">Allergies or requests</label>
+                        <textarea id="notes" name="notes" rows="3"></textarea>
+                    </div>
+
+                    <button type="submit" class="btn">Request reservation</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p class="brand">Vela</p>
+            <p>Calle Luna 12, Granada · Tue to Sat</p>
+            <p>© 2026 Vela. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>

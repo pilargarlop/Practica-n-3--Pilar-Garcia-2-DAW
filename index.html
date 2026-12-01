@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <!-- Hace que la web se adapte al ancho del móvil -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <!-- Descripción que aparece en Google -->
+    <meta name="description" content="Vela is a fine dining restaurant in Granada: tasting menus, seasonal cooking and a candlelit dining room.">
+    <title>Vela | Fine Dining Restaurant</title>
+    <!-- Enlace a nuestro archivo de estilos (las fuentes se cargan dentro del CSS) -->
+    <!-- Icono de la pestaña del navegador -->
+    <link rel="icon" href="img/favicon.png" type="image/png">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Accesibilidad: enlace oculto que salta directo al contenido al pulsar Tab -->
+    <a href="#main-content" class="skip-link">Skip to content</a>
+ 
+    <!-- Checkbox escondido: al marcarlo se abre el menú móvil (sustituye al JavaScript) -->
+    <input type="checkbox" id="check" class="check" aria-label="Open or close the menu">
+ 
+    <!-- CABECERA: logo, menú y botón de reserva, fija arriba (igual en las 4 páginas) -->
+    <header class="site-header">
+        <div class="container header__inner">
+            <a href="index.html" class="brand" aria-label="Vela, home"><img src="img/logo.png" alt="" class="brand__logo" width="73" height="76"></a>
+ 
+            <!-- Menú hamburguesa: al pulsarlo marca el checkbox de arriba -->
+            <label for="check" class="menu-toggle" aria-hidden="true">
+                <span></span><span></span><span></span>
+            </label>
+ 
+            <!-- Menú principal: cada enlace abre una página distinta. aria-current marca la página actual -->
+            <nav class="primary-nav" aria-label="Main">
+                <ul class="primary-nav__list">
+                    <li><a href="index.html" class="nav-link" aria-current="page">Home</a></li>
+                    <li><a href="team.html" class="nav-link">Team</a></li>
+                    <li><a href="menu.html" class="nav-link">Menu</a></li>
+                    <li><a href="contact.html" class="nav-link">Contact</a></li>
+                </ul>
+           
+            </nav>
+        </div>
+    </header>
+ 
+    <!-- CONTENIDO PRINCIPAL (aquí salta el skip-link) -->
+    <main id="main-content">
+ 
+        <!-- HOME: portada, historia y esencia del restaurante -->
+        <section class="hero" id="home" aria-labelledby="hero-title">
+            <img src="img/hero.png" alt="Black marble table set for dinner with candles, wine glasses and white hydrangeas" class="hero__img">
+            <div class="hero__box">
+                <p class="hero__tag">Granada · Since 2012</p>
+                <h1 class="hero__title" id="hero-title">The art of slow dining</h1>
+                <p class="hero__text">Seasonal cooking, a candlelit room and twelve tables. Nothing more.</p>
+                <a href="contact.html" class="btn">Book a table</a>
+            </div>
+        </section>
+ 
+        <!-- Historia de cómo se fundó el restaurante: foto + texto + datos -->
+        <section class="section story" aria-labelledby="story-title">
+            <div class="container story__grid">
+                <figure class="story__photo">
+                    <img src="img/chef1.jpg" alt="Chef carefully plating a colourful dish in a professional kitchen" class="story__img" width="800" height="1000" loading="lazy">
+                </figure>
+                <div class="story__text">
+                    <h2 class="section-title" id="story-title">How Vela began</h2>
+                    <p>Vela opened in 2012 in a former candle workshop in the old town. Chef Elena Marín, trained in Lyon and Barcelona, came home with one idea: cook the produce of the Vega de Granada with French precision and no hurry.</p>
+                    <p>The name comes from the building. Candles still light the room, and every dinner is paced like a long conversation.</p>
+                    <!-- Tres datos rápidos del restaurante -->
+                    <ul class="story__facts">
+                        <li><b>12</b> tables</li>
+                        <li><b>90%</b> local produce</li>
+                        <li><b>2</b> Michelin stars</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+ 
+        <!-- Esencia: tres valores en tres columnas -->
+        <section class="section section--dark values" aria-labelledby="values-title">
+            <div class="container">
+                <h2 class="section-title section-title--center" id="values-title">Our essence</h2>
+                <div class="values__grid">
+                    <article class="value"><h3>Origin</h3><p>Vegetables, olive oil and lamb from farms within 80 km of the kitchen.</p></article>
+                    <article class="value"><h3>Craft</h3><p>Classic French technique, shaped by Andalusian flavours.</p></article>
+                    <article class="value"><h3>Time</h3><p>Two seatings a night. No rush, no second turn.</p></article>
+                </div>
+            </div>
+        </section>
+    </main>
+ 
+    <!-- PIE DE PÁGINA -->
+    <footer class="site-footer">
+        <div class="container">
+            <p class="brand">Vela</p>
+            <p>Calle Luna 12, Granada · Tue to Sat</p>
+            <p>© 2026 Vela. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>
+ 

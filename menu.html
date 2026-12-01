@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description" content="The Vela menu: the Vega tasting menu, the Gran Vela menu and our five signature dishes.">
+    <title>Menu | Vela</title>
+    <!-- Icono de la pestaña del navegador -->
+    <link rel="icon" href="img/favicon.png" type="image/png">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to content</a>
+
+    <input type="checkbox" id="check" class="check" aria-label="Open or close the menu">
+
+    <header class="site-header">
+        <div class="container header__inner">
+            <a href="index.html" class="brand" aria-label="Vela, home"><img src="img/logo.png" alt="" class="brand__logo" width="73" height="76"></a>
+
+            <label for="check" class="menu-toggle" aria-hidden="true">
+                <span></span><span></span><span></span>
+            </label>
+
+            <nav class="primary-nav" aria-label="Main">
+                <ul class="primary-nav__list">
+                    <li><a href="index.html" class="nav-link">Home</a></li>
+                    <li><a href="team.html" class="nav-link">Team</a></li>
+                    <li><a href="menu.html" class="nav-link" aria-current="page">Menu</a></li>
+                    <li><a href="contact.html" class="nav-link">Contact</a></li>
+                </ul>
+                
+            </nav>
+        </div>
+    </header>
+
+    <main id="main-content">
+
+        <!-- MENU: dos menús degustación y cinco platos estrella -->
+        <section class="section section--dark menu" id="menu" aria-labelledby="menu-title">
+            <div class="container">
+                <h1 class="section-title section-title--center" id="menu-title">The menu</h1>
+                <p class="section-intro">Two tasting menus, served to the whole table. Tell us about allergies when you book.</p>
+
+                <!-- Los dos menús degustación -->
+                <div class="menu__cards">
+                    <article class="menu-card">
+                        <h2 class="menu-card__name">Vega tasting menu</h2>
+                        <p class="menu-card__price">€89 <span>pairing +€55</span></p>
+                        <p class="menu-card__info">7 courses</p>
+                        <ol class="menu-card__list">
+                            <li>Almond gazpacho, green apple</li>
+                            <li>Roasted beetroot, goat cheese</li>
+                            <li>Prawn tartare, citrus</li>
+                            <li>Hake, saffron beurre blanc</li>
+                            <li>Granada lamb, aubergine</li>
+                            <li>Pre-dessert, lemon verbena</li>
+                            <li>Dark chocolate, olive oil</li>
+                        </ol>
+                    </article>
+                    <article class="menu-card">
+                        <h2 class="menu-card__name">Gran Vela menu</h2>
+                        <p class="menu-card__price">€144 <span>pairing +€85</span></p>
+                        <p class="menu-card__info">11 courses</p>
+                        <ol class="menu-card__list">
+                            <li>Oyster, cucumber, sherry</li>
+                            <li>Foie gras, fig, brioche</li>
+                            <li>Almond gazpacho, green apple</li>
+                            <li>Red mullet, bouillabaisse</li>
+                            <li>Hake, saffron beurre blanc</li>
+                            <li>Sweetbread, cauliflower</li>
+                            <li>Granada lamb, aubergine</li>
+                            <li>Cheese trolley</li>
+                            <li>Pre-dessert, lemon verbena</li>
+                            <li>Dark chocolate, olive oil</li>
+                            <li>Petits fours</li>
+                        </ol>
+                    </article>
+                </div>
+
+                <!-- Platos estrella: foto a un lado y descripción al otro -->
+                <h2 class="section-subtitle">Signature dishes</h2>
+                <div class="dishes">
+                    <article class="dish">
+                        <img src="img/D1.png" alt="Creamy white soup with prawn, green apple cubes, dill and green oil drops in a dark bowl" class="dish__img" width="800" height="600" loading="lazy">
+                        <div class="dish__text">
+                            <h3 class="dish__name">Almond gazpacho</h3>
+                            <p class="dish__desc">Cold Marcona almond soup, green apple, marinated prawn and fresh dill oil.</p>
+                        </div>
+                    </article>
+                    <article class="dish">
+                        <img src="img/D2.png" alt="Seared hake fillet on saffron sauce with charred leeks and micro herbs on a dark plate" class="dish__img" width="800" height="600" loading="lazy">
+                        <div class="dish__text">
+                            <h3 class="dish__name">Hake in saffron</h3>
+                            <p class="dish__desc">Line-caught hake, saffron beurre blanc and charred baby leeks.</p>
+                        </div>
+                    </article>
+                    <article class="dish">
+                        <img src="img/D3.png" alt="Sliced pink roast lamb with white purée, roasted vegetables and dark jus on a dark plate" class="dish__img" width="800" height="600" loading="lazy">
+                        <div class="dish__text">
+                            <h3 class="dish__name">Granada lamb</h3>
+                            <p class="dish__desc">Slow-roasted shoulder, smoked aubergine purée and thyme jus.</p>
+                        </div>
+                    </article>
+                    <article class="dish">
+                        <img src="img/D4.png" alt="Roasted beetroot with goat cheese cream, walnuts and micro herbs on a speckled plate" class="dish__img" width="800" height="600" loading="lazy">
+                        <div class="dish__text">
+                            <h3 class="dish__name">Beetroot and goat cheese</h3>
+                            <p class="dish__desc">Salt-baked beetroot, fresh goat cheese cream, walnut and honey vinegar.</p>
+                        </div>
+                    </article>
+                    <article class="dish">
+                        <img src="img/D5.png" alt="Glossy dark chocolate dome with a golden oil pool and a chocolate lattice on a black plate" class="dish__img" width="800" height="600" loading="lazy">
+                        <div class="dish__text">
+                            <h3 class="dish__name">Chocolate and olive oil</h3>
+                            <p class="dish__desc">70% dark chocolate, extra virgin olive oil and sea salt flakes.</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p class="brand">Vela</p>
+            <p>Calle Luna 12, Granada · Tue to Sat</p>
+            <p>© 2026 Vela. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>

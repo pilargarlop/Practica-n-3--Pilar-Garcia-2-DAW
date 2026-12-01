@@ -1,0 +1,958 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500&display=swap');
+ 
+/* Mini Reset */
+ 
+*,
+*::after,
+*::before {
+    box-sizing: border-box;
+}
+ 
+h1,
+h2,
+h3,
+p,
+figure,
+dl,
+dd {
+    margin: 0;
+}
+ 
+ul,
+ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+ 
+address {
+    font-style: normal;
+}
+ 
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+ 
+button,
+input,
+select,
+textarea {
+    font: inherit;
+    /* Form components inherit web site font */
+}
+ 
+/* Custom Properties */
+ 
+:root {
+    --back-color: #f3ede2;
+    --front-color: #14110f;
+    --gold: #c8a15a;
+    --wine: #6b2331;
+    --muted: #6a6259;
+    --line: #d9d0c0;
+    --light-text: #d4cbbd;
+    --font-title: "Cormorant Garamond", Georgia, serif;
+    --font-body: "Jost", "Helvetica Neue", Arial, sans-serif;
+    --container: 1200px;
+    --header-h: 8rem;
+    --gutter: clamp(1.25rem, 3vw, 2.5rem);
+    --section-space: clamp(4rem, 9vw, 8rem);
+}
+ 
+/* En móvil la cabecera es más baja */
+@media (max-width: 800px) {
+    :root {
+        --header-h: 6.5rem;
+    }
+}
+ 
+ 
+/* ---------------------------------- ACCESIBILIDAD -------------------------*/
+ 
+::selection {
+    background: var(--gold);
+    color: var(--front-color);
+}
+ 
+/* accesible focus indicator */
+:where(a, button, input, select, textarea, label):focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 3px;
+    /* Separate the outline by 3px */
+}
+ 
+/*
+Skip-link: enlace invisible al principio del HTML.
+Aparece al pulsar Tab por primera vez y salta directo al contenido principal.
+*/
+ 
+.skip-link {
+    position: fixed;
+    top: .75rem;
+    left: .75rem;
+    z-index: 9999;
+    padding: .8rem 1.2rem;
+    background: var(--gold);
+    color: var(--front-color);
+    text-decoration: none;
+ 
+    transform: translateY(-200%);
+    transition: transform 180ms ease;
+ 
+    &:focus {
+        transform: translateY(0);
+    }
+}
+ 
+/* ---------------------------------- REGULAR STYLES --------------------*/
+ 
+html {
+    /* avoid resize font when the device change orientation */
+    text-size-adjust: 100%;
+}
+ 
+body {
+    overflow-x: clip;
+    /* evita el desbordamiento en el eje de la X */
+    margin: 0;
+    background: var(--back-color);
+    color: var(--front-color);
+    font-family: var(--font-body);
+    font-weight: 300;
+    font-size: 1.0625rem;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    /* hace el texto más nítido y limpio */
+}
+ 
+/* Títulos con la fuente serif elegante */
+h1,
+h2,
+h3 {
+    font-family: var(--font-title);
+    font-weight: 500;
+    line-height: 1.1;
+}
+ 
+h3 {
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
+}
+ 
+p + p {
+    margin-top: 1rem;
+}
+ 
+.container {
+    width: min(calc(100% - (var(--gutter) * 2)), var(--container));
+    margin-inline: auto;
+    /* centramos el contenedor */
+}
+ 
+.btn {
+    display: inline-block;
+    padding: .9rem 2rem;
+    border: 1px solid var(--gold);
+    background: var(--gold);
+    color: var(--front-color);
+    font-size: .85rem;
+    font-weight: 500;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    cursor: pointer;
+ 
+    transition: background .3s ease, color .3s ease;
+ 
+    /* Al pasar el ratón el botón se vacía y queda solo el borde */
+    &:hover,
+    &:focus-visible {
+        background: transparent;
+        color: var(--gold);
+    }
+}
+ 
+/* Logotipo "Vela" (cabecera y pie) */
+.brand {
+    position: relative;
+    /* se queda sobre el menú cuando se despliega en móvil */
+    z-index: 2;
+    color: var(--gold);
+    font-family: var(--font-title);
+    font-size: 2rem;
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    text-decoration: none;
+}
+ 
+/* Logo dorado + nombre juntos en la cabecera (arriba a la izquierda) */
+.site-header .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: .7rem;
+ 
+    .brand__logo {
+        width: auto;
+        height: 6.8rem;
+ 
+        /* En móvil un poco más pequeño para que no ocupe tanta pantalla */
+        @media (max-width: 800px) {
+            height: 5.2rem;
+        }
+    }
+}
+ 
+ 
+/*---------------------------- HEADER ----------------*/
+ 
+/* Checkbox escondido: abre el menú móvil sin JavaScript */
+.check {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+}
+ 
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    /* glassmorphism effect */
+    background: rgba(20, 17, 15, .92);
+    backdrop-filter: blur(10px);
+    color: var(--back-color);
+    border-bottom: 1px solid var(--gold);
+ 
+    .header__inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 2rem;
+        min-height: var(--header-h);
+    }
+ 
+    /* En móvil quitamos el efecto cristal: si no, el menú a pantalla completa
+       se queda del tamaño de la cabecera */
+    @media (max-width: 800px) {
+        backdrop-filter: none;
+        background: var(--front-color);
+    }
+}
+ 
+.menu-toggle {
+    /* Menú Hamburguesa */
+    position: relative;
+    z-index: 2;
+    display: none;
+    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+    cursor: pointer;
+ 
+    span {
+        position: absolute;
+        left: 50%;
+        height: 2px;
+        width: 1.6rem;
+        background: var(--back-color);
+        border-radius: 99px;
+        transform: translateX(-50%);
+ 
+        transition: .3s ease-out;
+ 
+        &:nth-child(1) {
+            top: 15px;
+        }
+ 
+        &:nth-child(2) {
+            top: 22px;
+        }
+ 
+        &:nth-child(3) {
+            top: 29px;
+            width: 1.2rem;
+        }
+    }
+ 
+    /* En resolución tablet y móvil se ve la hamburguesa */
+    @media (max-width: 800px) {
+        display: block;
+    }
+}
+ 
+/* Menu Open: el checkbox marcado abre el menú y la hamburguesa se hace una X */
+.check:checked + .site-header {
+ 
+    .menu-toggle span {
+        &:nth-child(1) {
+            top: 22px;
+            transform: translateX(-50%) rotate(45deg);
+        }
+ 
+        &:nth-child(2) {
+            opacity: 0;
+        }
+ 
+        &:nth-child(3) {
+            top: 22px;
+            width: 1.6rem;
+            transform: translateX(-50%) rotate(-45deg);
+        }
+    }
+ 
+    .primary-nav {
+        opacity: 1;
+        visibility: visible;
+        transition: opacity .3s ease;
+    }
+}
+ 
+/* Nav principal */
+.primary-nav {
+    display: flex;
+    align-items: center;
+    gap: 2.5rem;
+ 
+    .primary-nav__list {
+        display: flex;
+        gap: 2rem;
+ 
+        .nav-link {
+            padding-block: .3rem;
+            border-bottom: 1px solid transparent;
+            color: var(--back-color);
+            font-size: .9rem;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+            text-decoration: none;
+ 
+            transition: border-color .3s ease;
+ 
+            /* Línea dorada debajo al pasar el ratón */
+            &:hover,
+            &:focus-visible{
+                border-color: var(--gold);
+            }
+        }
+    }
+ 
+    .primary-nav__cta {
+        flex-shrink: 0;
+        /* el botón nunca debe encogerse */
+        padding: .6rem 1.4rem;
+    }
+ 
+    @media (max-width: 800px) {
+        /* primary-nav cuando salta el menú hamburguesa */
+        position: fixed;
+        inset: 0;
+        z-index: 1;
+        flex-direction: column;
+        justify-content: center;
+        gap: 2.5rem;
+        background: var(--front-color);
+ 
+        /* oculto hasta que se marque el checkbox */
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity .3s ease, visibility 0s linear .3s;
+ 
+        .primary-nav__list {
+            flex-direction: column;
+            align-items: center;
+            gap: 1.4rem;
+ 
+            .nav-link {
+                font-family: var(--font-title);
+                font-size: 2.4rem;
+                letter-spacing: .05em;
+                text-transform: none;
+            }
+        }
+    }
+}
+ 
+ 
+/*------------------------- HERO SECTION (HOME) --------------*/
+ 
+.hero {
+    position: relative;
+    display: grid;
+    align-items: end;
+    min-height: calc(100svh - var(--header-h));
+    overflow: hidden;
+    background: var(--front-color);
+    color: var(--back-color);
+ 
+    /* Sombra oscura sobre la foto para que las letras se lean */
+    &::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: rgba(10, 8, 7, .65);
+        pointer-events: none;
+    }
+ 
+    /* Foto de fondo: ocupa todo el ancho y el alto de la portada */
+    .hero__img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        max-width: none;
+        object-fit: cover;
+        object-position: center;
+    }
+ 
+    /* Texto encima de la foto */
+    .hero__box {
+        position: relative;
+        z-index: 1;
+        width: min(calc(100% - (var(--gutter) * 2)), var(--container));
+        margin-inline: auto;
+        padding-block: clamp(3rem, 9vw, 7rem);
+        text-shadow: 0 2px 18px rgba(0, 0, 0, .6);
+ 
+        .hero__tag {
+            margin-bottom: 1rem;
+            color: var(--gold);
+            font-size: .85rem;
+            letter-spacing: .2em;
+            text-transform: uppercase;
+        }
+ 
+        .hero__title {
+            max-width: 11ch;
+            margin-bottom: 1.5rem;
+            font-size: clamp(3.5rem, 11vw, 8.5rem);
+            font-weight: 400;
+        }
+ 
+        .hero__text {
+            max-width: 36ch;
+            margin-bottom: 2rem;
+            font-size: 1.2rem;
+        }
+    }
+}
+ 
+ 
+/*  -------------------------- Section Headings ------*/
+ 
+.section {
+    padding-block: var(--section-space);
+ 
+    /* Modificador: fondo oscuro con texto claro */
+    &.section--dark {
+        background: var(--front-color);
+        color: var(--back-color);
+ 
+        .section-intro {
+            color: var(--light-text);
+        }
+ 
+        .section-subtitle {
+            color: var(--gold);
+        }
+    }
+}
+ 
+.section-title {
+    margin-bottom: 1.5rem;
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+ 
+    /* Modificador: título centrado */
+    &.section-title--center {
+        text-align: center;
+    }
+}
+ 
+/* Frase de introducción bajo el título */
+.section-intro {
+    max-width: 52ch;
+    margin: 0 auto 3rem;
+    text-align: center;
+    color: var(--muted);
+}
+ 
+/* Título pequeño en mayúsculas que separa grupos (Head chef, Kitchen...) */
+.section-subtitle {
+    margin: 4rem 0 1.5rem;
+    text-align: center;
+    font-family: var(--font-body);
+    font-size: 1rem;
+    font-weight: 500;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--wine);
+}
+ 
+ 
+/* ------------------------------------------- STORY (HOME) ----------*/
+ 
+.story {
+ 
+    .story__grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: clamp(2rem, 6vw, 6rem);
+        align-items: center;
+ 
+        @media (max-width: 960px) {
+            grid-template-columns: minmax(0, 1fr);
+        }
+    }
+ 
+    .story__img {
+        width: 100%;
+        aspect-ratio: 4 / 5;
+        object-fit: cover;
+        /* recortamos hacia la izquierda para que se vea el plato */
+        object-position: 30% center;
+        background: var(--line);
+ 
+        @media (max-width: 960px) {
+            aspect-ratio: 4 / 3;
+        }
+    }
+ 
+    .story__text {
+ 
+        p {
+            max-width: 55ch;
+        }
+ 
+        .story__facts {
+            display: flex;
+            gap: clamp(1.5rem, 4vw, 2.5rem);
+            margin-top: 2.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--line);
+ 
+            li {
+                color: var(--muted);
+                font-size: .9rem;
+            }
+ 
+            /* Número grande en color vino */
+            b {
+                display: block;
+                font-family: var(--font-title);
+                font-size: 2.6rem;
+                font-weight: 500;
+                line-height: 1;
+                color: var(--wine);
+            }
+        }
+    }
+}
+ 
+ 
+/* ------------------------------------------- VALUES (HOME) ----------*/
+ 
+.values {
+ 
+    .values__grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: var(--gutter);
+        margin-top: 2rem;
+ 
+        @media (max-width: 960px) {
+            grid-template-columns: minmax(0, 1fr);
+        }
+    }
+ 
+    /* Cada valor lleva una línea dorada arriba */
+    .value {
+        padding-top: 1.5rem;
+        border-top: 1px solid var(--gold);
+ 
+        h3 {
+            margin-bottom: .6rem;
+            color: var(--gold);
+        }
+ 
+        p {
+            color: var(--light-text);
+        }
+    }
+}
+ 
+ 
+/* ------------------------------------------- TEAM ----------*/
+ 
+.team {
+ 
+    /* Fila de personas centrada */
+    .team__row {
+        display: grid;
+        justify-content: center;
+        gap: var(--gutter);
+ 
+        /* Modificadores: una, dos o tres personas por fila */
+        &.team__row--1 {
+            grid-template-columns: minmax(0, 340px);
+        }
+ 
+        &.team__row--2 {
+            grid-template-columns: repeat(2, minmax(0, 300px));
+        }
+ 
+        &.team__row--3 {
+            grid-template-columns: repeat(3, minmax(0, 300px));
+        }
+ 
+        @media (max-width: 960px) {
+            &.team__row--3 {
+                grid-template-columns: repeat(2, minmax(0, 300px));
+            }
+        }
+ 
+        @media (max-width: 640px) {
+            &.team__row--2,
+            &.team__row--3 {
+                grid-template-columns: minmax(0, 300px);
+            }
+        }
+    }
+ 
+    /* Tarjeta de cada miembro del equipo */
+    .person {
+        text-align: center;
+ 
+        .person__img {
+            width: 100%;
+            aspect-ratio: 4 / 5;
+            object-fit: cover;
+            margin-bottom: 1rem;
+            background: var(--line);
+        }
+ 
+        .person__name {
+            font-size: 1.5rem;
+        }
+ 
+        .person__role {
+            margin: .3rem 0 .8rem;
+            color: var(--wine);
+            font-size: .85rem;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+        }
+ 
+        .person__bio {
+            color: var(--muted);
+            font-size: .95rem;
+        }
+    }
+ 
+    /* Foto grande de toda la brigada de cocina */
+    .kitchen {
+        margin-top: var(--gutter);
+ 
+        .kitchen__img {
+            width: 100%;
+            aspect-ratio: 2 / 1;
+            object-fit: cover;
+            background: var(--line);
+        }
+ 
+        figcaption {
+            margin-top: .7rem;
+            text-align: center;
+            color: var(--muted);
+            font-size: .9rem;
+        }
+    }
+}
+ 
+ 
+/* ------------------------------------------- MENU ----------*/
+ 
+.menu {
+ 
+    /* Los dos menús degustación, uno al lado del otro */
+    .menu__cards {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--gutter);
+ 
+        @media (max-width: 960px) {
+            grid-template-columns: minmax(0, 1fr);
+        }
+    }
+ 
+    /* Caja con borde dorado de cada menú */
+    .menu-card {
+        padding: clamp(1.75rem, 4vw, 3rem);
+        border: 1px solid var(--gold);
+        text-align: center;
+ 
+        .menu-card__name {
+            font-size: clamp(1.6rem, 3vw, 2.2rem);
+            color: var(--gold);
+        }
+ 
+        .menu-card__price {
+            margin: 1rem 0 .3rem;
+            font-family: var(--font-title);
+            font-size: 2.6rem;
+            font-weight: 500;
+            line-height: 1;
+ 
+            /* Texto pequeño del maridaje junto al precio */
+            span {
+                margin-left: .4rem;
+                font-family: var(--font-body);
+                font-size: .9rem;
+                font-weight: 300;
+                color: var(--light-text);
+            }
+        }
+ 
+        .menu-card__info {
+            margin-bottom: 1.5rem;
+            color: var(--light-text);
+            font-size: .85rem;
+            letter-spacing: .15em;
+            text-transform: uppercase;
+        }
+ 
+        .menu-card__list {
+            /* el contador se reinicia en cada menú */
+            counter-reset: course;
+ 
+            li {
+                padding-block: .6rem;
+                border-top: 1px solid var(--muted);
+                /* por cada li incrementamos en uno el contador */
+                counter-increment: course;
+ 
+                &::before {
+                    /* el valor del contador se extrae con la función counter */
+                    content: counter(course) ". ";
+                    color: var(--gold);
+                }
+            }
+        }
+    }
+ 
+    /* Lista de los cinco platos estrella */
+    .dishes {
+        display: grid;
+        gap: var(--gutter);
+    }
+ 
+    /* Cada plato: foto a un lado y texto al otro */
+    .dish {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--gutter);
+        align-items: center;
+ 
+        /* En los platos pares la foto pasa a la derecha (zigzag) */
+        &:nth-child(even) .dish__img {
+            order: 2;
+        }
+ 
+        .dish__img {
+            width: 100%;
+            max-width: 480px;
+            justify-self: center;
+            aspect-ratio: 4 / 3;
+            object-fit: cover;
+        }
+ 
+        .dish__name {
+            margin-bottom: .6rem;
+            font-size: 1.9rem;
+            color: var(--gold);
+        }
+ 
+        .dish__desc {
+            max-width: 40ch;
+            color: var(--light-text);
+        }
+ 
+        @media (max-width: 960px) {
+            grid-template-columns: minmax(0, 1fr);
+ 
+            &:nth-child(even) .dish__img {
+                order: 0;
+            }
+        }
+    }
+}
+ 
+ 
+/* ------------------------------------------- CONTACT ----------*/
+ 
+.contact {
+ 
+    /* Datos a la izquierda, formulario a la derecha */
+    .contact__grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: clamp(2rem, 6vw, 6rem);
+        align-items: start;
+ 
+        @media (max-width: 960px) {
+            grid-template-columns: minmax(0, 1fr);
+        }
+    }
+ 
+    .contact__info {
+ 
+        h2 {
+            margin-bottom: 1rem;
+            font-size: clamp(1.6rem, 3vw, 2.2rem);
+        }
+ 
+        /* Listas de datos: etiqueta a la izquierda y valor a la derecha */
+        .contact__list {
+            display: grid;
+            grid-template-columns: 8rem minmax(0, 1fr);
+            gap: .6rem 1rem;
+            margin-bottom: 2rem;
+ 
+            dt {
+                color: var(--muted);
+                font-size: .85rem;
+                letter-spacing: .1em;
+                text-transform: uppercase;
+            }
+ 
+            a {
+                color: var(--front-color);
+            }
+ 
+            @media (max-width: 640px) {
+                grid-template-columns: minmax(0, 1fr);
+                gap: .1rem;
+ 
+                dd {
+                    margin-bottom: .8rem;
+                }
+            }
+        }
+    }
+}
+ 
+/* Caja blanca del formulario: dos columnas */
+.form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.2rem;
+    padding: clamp(1.5rem, 4vw, 3rem);
+    background: white;
+    border: 1px solid var(--line);
+ 
+    /* Estos elementos ocupan las dos columnas */
+    .form__title,
+    .form__note,
+    .btn {
+        grid-column: 1 / -1;
+    }
+ 
+    .form__title {
+        font-size: clamp(1.6rem, 3vw, 2.2rem);
+    }
+ 
+    .form__note {
+        color: var(--muted);
+        font-size: .9rem;
+    }
+ 
+    /* El botón de enviar se alinea a la izquierda */
+    .btn {
+        justify-self: start;
+    }
+ 
+    /* Cada campo: etiqueta encima y casilla debajo */
+    .field {
+        display: flex;
+        flex-direction: column;
+        gap: .4rem;
+        min-width: 0;
+        margin: 0;
+        padding: 0;
+        border: 0;
+ 
+        label,
+        legend {
+            padding: 0;
+            font-size: .9rem;
+            font-weight: 400;
+        }
+ 
+        /* Casillas con borde oscuro para que tengan buen contraste */
+        input:not([type=radio]),
+        select,
+        textarea {
+            width: 100%;
+            padding: .75rem .9rem;
+            border: 1px solid var(--muted);
+            border-radius: 0;
+            background: var(--back-color);
+            color: var(--front-color);
+ 
+            /* Resalte dorado al escribir */
+            &:focus {
+                border-color: var(--front-color);
+                outline: 2px solid var(--gold);
+                outline-offset: 1px;
+            }
+        }
+ 
+        /* Modificador: campo que ocupa todo el ancho */
+        &.field--full {
+            grid-column: 1 / -1;
+        }
+    }
+ 
+    /* Grupo de botones de opción (Menu) */
+    fieldset.field {
+        flex-flow: row wrap;
+        gap: .4rem 2rem;
+ 
+        legend {
+            width: 100%;
+            margin-bottom: .4rem;
+        }
+ 
+        label {
+            display: flex;
+            align-items: center;
+            gap: .5rem;
+        }
+ 
+        input[type=radio] {
+            width: 1.1rem;
+            height: 1.1rem;
+        }
+    }
+ 
+    @media (max-width: 640px) {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+ 
+ 
+/* ------------------------------------------- FOOTER ----------*/
+ 
+.site-footer {
+    padding-block: 3rem;
+    background: var(--front-color);
+    color: var(--light-text);
+    text-align: center;
+    font-size: .9rem;
+ 
+    .brand {
+        display: block;
+        margin-bottom: .8rem;
+    }
+}

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description" content="Meet the Vela team: head chef Elena Marín, the kitchen brigade, our sommeliers and restaurant manager.">
+    <title>Team | Vela</title>
+    <!-- Icono de la pestaña del navegador -->
+    <link rel="icon" href="img/favicon.png" type="image/png">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to content</a>
+
+    <input type="checkbox" id="check" class="check" aria-label="Open or close the menu">
+
+    <header class="site-header">
+        <div class="container header__inner">
+            <a href="index.html" class="brand" aria-label="Vela, home"><img src="img/logo.png" alt="" class="brand__logo" width="73" height="76"></a>
+
+            <label for="check" class="menu-toggle" aria-hidden="true">
+                <span></span><span></span><span></span>
+            </label>
+
+            <nav class="primary-nav" aria-label="Main">
+                <ul class="primary-nav__list">
+                    <li><a href="index.html" class="nav-link">Home</a></li>
+                    <li><a href="team.html" class="nav-link" aria-current="page">Team</a></li>
+                    <li><a href="menu.html" class="nav-link">Menu</a></li>
+                    <li><a href="contact.html" class="nav-link">Contact</a></li>
+                </ul>
+              
+            </nav>
+        </div>
+    </header>
+
+    <main id="main-content">
+
+        <!-- TEAM: equipo en orden jerárquico (chef > cocina > sala) -->
+        <section class="section team" id="team" aria-labelledby="team-title">
+            <div class="container">
+                <h1 class="section-title section-title--center" id="team-title">The team</h1>
+                <p class="section-intro">Led by one chef, supported by a kitchen and a dining room that work as one.</p>
+
+                <!-- Nivel 1: head chef -->
+                <h2 class="section-subtitle">Head chef</h2>
+                <div class="team__row team__row--1">
+                    <article class="person">
+                        <img src="img/chefelena.png" alt="Black and white portrait of head chef Elena Marín smiling in a white chef jacket" class="person__img" width="600" height="750" loading="lazy">
+                        <h3 class="person__name">Elena Marín</h3>
+                        <p class="person__role">Head chef and owner</p>
+                        <p class="person__bio">Trained in Lyon and Barcelona. She designs every menu and still plates the first dish each night.</p>
+                    </article>
+                </div>
+
+                <!-- Nivel 2: sous chef y pastry chef -->
+                <h2 class="section-subtitle">Kitchen</h2>
+                <div class="team__row team__row--2">
+                    <article class="person">
+                        <img src="img/chefmateo.png" alt="Black and white photo of sous chef Mateo Ruiz plating at the kitchen counter" class="person__img" width="600" height="750" loading="lazy">
+                        <h3 class="person__name">Mateo Ruiz</h3>
+                        <p class="person__role">Sous chef</p>
+                        <p class="person__bio">Ten years in fine dining. Runs the pass and the daily service.</p>
+                    </article>
+                    <article class="person">
+                        <img src="img/pastclaire.png" alt="Portrait of pastry chef Claire Dubois" class="person__img" width="600" height="750" loading="lazy">
+                        <h3 class="person__name">Claire Dubois</h3>
+                        <p class="person__role">Pastry chef</p>
+                        <p class="person__bio">From Lyon. Her desserts finish both tasting menus.</p>
+                    </article>
+                </div>
+
+                <!-- Foto de toda la brigada de cocina (la pide el enunciado) -->
+                <figure class="kitchen">
+                    <img src="img/brigada.webp" alt="The kitchen brigade in white uniforms standing together at the pass" class="kitchen__img" width="1600" height="800" loading="lazy">
+                    <figcaption>The kitchen brigade: eight cooks, one pass.</figcaption>
+                </figure>
+
+                <!-- Nivel 3: sommeliers y manager -->
+                <h2 class="section-subtitle">Dining room</h2>
+                <div class="team__row team__row--3">
+                    <article class="person">
+                        <img src="img/lucia.png" alt="Portrait of head sommelier Lucía Vargas" class="person__img" width="600" height="750" loading="lazy">
+                        <h3 class="person__name">Lucía Vargas</h3>
+                        <p class="person__role">Head sommelier</p>
+                        <p class="person__bio">Builds the pairings, with a focus on small Spanish and French growers.</p>
+                    </article>
+                    <article class="person">
+                        <img src="img/tomas.png" alt="Black and white portrait of sommelier Tomás Gil in a blazer" class="person__img" width="600" height="750" loading="lazy">
+                        <h3 class="person__name">Tomás Gil</h3>
+                        <p class="person__role">Sommelier</p>
+                        <p class="person__bio">Looks after the cellar of 400 labels and the sherry list.</p>
+                    </article>
+                    <article class="person">
+                        <img src="img/jefe.png" alt="Portrait of restaurant manager Isabel Castro" class="person__img" width="600" height="750" loading="lazy">
+                        <h3 class="person__name">Isabel Castro</h3>
+                        <p class="person__role">Restaurant manager</p>
+                        <p class="person__bio">Welcomes every guest and guides the evening from arrival to farewell.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p class="brand">Vela</p>
+            <p>Calle Luna 12, Granada · Tue to Sat</p>
+            <p>© 2026 Vela. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>
+
