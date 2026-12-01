@@ -1,6 +1,6 @@
 @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500&display=swap');
  
-/* Mini Reset */
+
  
 *,
 *::after,
@@ -61,7 +61,7 @@ textarea {
     --section-space: clamp(4rem, 9vw, 8rem);
 }
  
-/* En móvil la cabecera es más baja */
+/* En móvil  */
 @media (max-width: 800px) {
     :root {
         --header-h: 6.5rem;
@@ -83,33 +83,11 @@ textarea {
     /* Separate the outline by 3px */
 }
  
-/*
-Skip-link: enlace invisible al principio del HTML.
-Aparece al pulsar Tab por primera vez y salta directo al contenido principal.
-*/
  
-.skip-link {
-    position: fixed;
-    top: .75rem;
-    left: .75rem;
-    z-index: 9999;
-    padding: .8rem 1.2rem;
-    background: var(--gold);
-    color: var(--front-color);
-    text-decoration: none;
- 
-    transform: translateY(-200%);
-    transition: transform 180ms ease;
- 
-    &:focus {
-        transform: translateY(0);
-    }
-}
- 
-/* ---------------------------------- REGULAR STYLES --------------------*/
+
  
 html {
-    /* avoid resize font when the device change orientation */
+    
     text-size-adjust: 100%;
 }
  
@@ -127,7 +105,7 @@ body {
     /* hace el texto más nítido y limpio */
 }
  
-/* Títulos con la fuente serif elegante */
+/* Títulos con la fuente serif  */
 h1,
 h2,
 h3 {
@@ -173,20 +151,7 @@ p + p {
     }
 }
  
-/* Logotipo "Vela" (cabecera y pie) */
-.brand {
-    position: relative;
-    /* se queda sobre el menú cuando se despliega en móvil */
-    z-index: 2;
-    color: var(--gold);
-    font-family: var(--font-title);
-    font-size: 2rem;
-    font-weight: 500;
-    line-height: 1;
-    letter-spacing: .12em;
-    text-transform: uppercase;
-    text-decoration: none;
-}
+
  
 /* Logo dorado + nombre juntos en la cabecera (arriba a la izquierda) */
 .site-header .brand {
@@ -207,8 +172,7 @@ p + p {
  
  
 /*---------------------------- HEADER ----------------*/
- 
-/* Checkbox escondido: abre el menú móvil sin JavaScript */
+
 .check {
     position: absolute;
     width: 1px;
@@ -234,8 +198,7 @@ p + p {
         min-height: var(--header-h);
     }
  
-    /* En móvil quitamos el efecto cristal: si no, el menú a pantalla completa
-       se queda del tamaño de la cabecera */
+    /* En móvil  */
     @media (max-width: 800px) {
         backdrop-filter: none;
         background: var(--front-color);
@@ -445,7 +408,7 @@ p + p {
 .section {
     padding-block: var(--section-space);
  
-    /* Modificador: fondo oscuro con texto claro */
+    /* Modificador */
     &.section--dark {
         background: var(--front-color);
         color: var(--back-color);
@@ -478,7 +441,7 @@ p + p {
     color: var(--muted);
 }
  
-/* Título pequeño en mayúsculas que separa grupos (Head chef, Kitchen...) */
+/* Título pequeño  */
 .section-subtitle {
     margin: 4rem 0 1.5rem;
     text-align: center;
@@ -593,7 +556,7 @@ p + p {
         justify-content: center;
         gap: var(--gutter);
  
-        /* Modificadores: una, dos o tres personas por fila */
+        /* Modificadores */
         &.team__row--1 {
             grid-template-columns: minmax(0, 340px);
         }
@@ -793,7 +756,7 @@ p + p {
  
 .contact {
  
-    /* Datos a la izquierda, formulario a la derecha */
+    /* Datos a la izquierda formulario a la derecha */
     .contact__grid {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -812,7 +775,7 @@ p + p {
             font-size: clamp(1.6rem, 3vw, 2.2rem);
         }
  
-        /* Listas de datos: etiqueta a la izquierda y valor a la derecha */
+        /* etiqueta a la izquierda y valor a la derecha */
         .contact__list {
             display: grid;
             grid-template-columns: 8rem minmax(0, 1fr);
@@ -842,7 +805,7 @@ p + p {
     }
 }
  
-/* Caja blanca del formulario: dos columnas */
+/* Caja blanca del formulario */
 .form {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -872,7 +835,7 @@ p + p {
         justify-self: start;
     }
  
-    /* Cada campo: etiqueta encima y casilla debajo */
+    /* etiqueta encima y casilla debajo */
     .field {
         display: flex;
         flex-direction: column;
@@ -908,7 +871,7 @@ p + p {
             }
         }
  
-        /* Modificador: campo que ocupa todo el ancho */
+        /* campo que ocupa todo el ancho */
         &.field--full {
             grid-column: 1 / -1;
         }

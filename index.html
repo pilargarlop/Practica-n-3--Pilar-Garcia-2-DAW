@@ -2,24 +2,21 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <!-- Hace que la web se adapte al ancho del móvil -->
+    
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <!-- Descripción que aparece en Google -->
+   
     <meta name="description" content="Vela is a fine dining restaurant in Granada: tasting menus, seasonal cooking and a candlelit dining room.">
     <title>Vela | Fine Dining Restaurant</title>
-    <!-- Enlace a nuestro archivo de estilos (las fuentes se cargan dentro del CSS) -->
-    <!-- Icono de la pestaña del navegador -->
+    
     <link rel="icon" href="img/favicon.png" type="image/png">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <!-- Accesibilidad: enlace oculto que salta directo al contenido al pulsar Tab -->
-    <a href="#main-content" class="skip-link">Skip to content</a>
+  
  
-    <!-- Checkbox escondido: al marcarlo se abre el menú móvil (sustituye al JavaScript) -->
     <input type="checkbox" id="check" class="check" aria-label="Open or close the menu">
  
-    <!-- CABECERA: logo, menú y botón de reserva, fija arriba (igual en las 4 páginas) -->
+    <!-- CABECERA -->
     <header class="site-header">
         <div class="container header__inner">
             <a href="index.html" class="brand" aria-label="Vela, home"><img src="img/logo.png" alt="" class="brand__logo" width="73" height="76"></a>
@@ -42,10 +39,10 @@
         </div>
     </header>
  
-    <!-- CONTENIDO PRINCIPAL (aquí salta el skip-link) -->
+    
     <main id="main-content">
  
-        <!-- HOME: portada, historia y esencia del restaurante -->
+        <!-- HOME-->
         <section class="hero" id="home" aria-labelledby="hero-title">
             <img src="img/hero.png" alt="Black marble table set for dinner with candles, wine glasses and white hydrangeas" class="hero__img">
             <div class="hero__box">
@@ -56,7 +53,7 @@
             </div>
         </section>
  
-        <!-- Historia de cómo se fundó el restaurante: foto + texto + datos -->
+        <!-- Historia -->
         <section class="section story" aria-labelledby="story-title">
             <div class="container story__grid">
                 <figure class="story__photo">
@@ -76,7 +73,7 @@
             </div>
         </section>
  
-        <!-- Esencia: tres valores en tres columnas -->
+        <!--tres columnas -->
         <section class="section section--dark values" aria-labelledby="values-title">
             <div class="container">
                 <h2 class="section-title section-title--center" id="values-title">Our essence</h2>
